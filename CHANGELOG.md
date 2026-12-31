@@ -11,7 +11,22 @@
 5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
 6. 编码规范：`index.html`、`server.js`、`*.json`、`*.md` 与 `README.txt` / `更新说明.txt` 一律 UTF-8（两个纯文本说明带 BOM + CRLF，兼顾 Win7 记事本与在线预览）；**各 `.bat` 必须保持 GBK/CRLF**，因为中文系统 cmd 按 ANSI 解析，转 UTF-8 会让中文注释与提示变乱码甚至首行报错。
 
-## v3.8.4（3.8.4-service）· 2026-12-31（当前）
+## v3.8.5（3.8.5-service）· 2026-12-31（当前）
+
+Git tag `v3.8.5`，服务端构建版本 `3.8.5-service`。把 `一键部署.bat` 改成「永不自动关闭」入口，彻底解决部署执行完窗口仍会消失、看不到结果的问题。
+
+| 项 | 变更 |
+|---|---|
+| 一键部署入口 | `一键部署.bat` 改为外层包装：设置 `GANTT_KEEP_OPEN=1` 后用 `cmd /k` 运行 `deploy.bat`，并在结束后追加提示。无论部署成功、未完全成功、前置检查失败，还是脚本中途异常退出，窗口都停在结果上，只有手动关闭窗口或输入 `exit` 才退出 |
+| deploy.bat | 三个结束分支的提示与 `pause` 统一收口到 `:halt` 子过程：由 `一键部署.bat` 启动时（`GANTT_KEEP_OPEN` 已定义）直接返回，窗口由 `cmd /k` 保持；单独运行 `deploy.bat` 时仍会提示并按任意键才退出 |
+| 用法 | 新安装与升级都运行 `一键部署.bat`（推荐，最稳妥）；`deploy.bat` 是真正的部署脚本，也可单独运行，效果相同，保留为 ASCII 备用名与排障入口 |
+| 文档 | 页面帮助「⑤ 部署与升级」、PDF 手册 v3.8.5、`README.txt`、`README.md`、随包 `更新说明.txt` 同步说明两者关系与「窗口不会自动关闭」 |
+
+**兼容性**：仅部署脚本与文档调整，`index.html`、`server.js` 除版本号外无逻辑改动，数据格式不变，升级零感知。
+
+**验证**：`deploy.bat`、`一键部署.bat` 均为 GBK/CRLF；`deploy.bat` 三处结束分支均调用 `:halt`，`:halt` 在 `GANTT_KEEP_OPEN` 已定义时立即返回、未定义时输出提示并 `pause`；`一键部署.bat` 以 `cmd /k` 运行 `deploy.bat` 并追加结束提示；服务端 `BUILD=3.8.5-service`，`/api/version` 与页面显示正常。（批处理逻辑为静态核对，Windows 实机双击由部署机确认）
+
+## v3.8.4（3.8.4-service）· 2026-12-31
 
 Git tag `v3.8.4`，服务端构建版本 `3.8.4-service`。修复一键部署窗口提前关闭，并按指定内容更新随包默认配置。
 

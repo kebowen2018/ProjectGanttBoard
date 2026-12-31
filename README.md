@@ -9,7 +9,7 @@
 - 可选四级角色权限（只读 / 编辑 / 项目管理 / 系统管理），权限真值在服务端
 - 导出 Excel / PNG 甘特图 / 审计 CSV，导入 Excel，打印友好
 
-当前版本：**3.8.3-service**（服务端构建号见页面顶栏「版本 3.8.3-service」）
+当前版本：**3.8.5-service**（服务端构建号见页面顶栏「版本 3.8.5-service」）
 
 ## 目录结构
 
@@ -18,8 +18,8 @@ index.html            前端单页（原生 JS + SVG 甘特图，无构建步骤
 server.js             后端服务（Node.js 12+，原生 http，零依赖）
 config.json           全局只读配置：selectMode / tourEnabled / timezone / authMode
 auth.json             角色表（仅 authMode=loose/strict 生效，可热加载）
-deploy.bat            一键部署（ASCII 备用名）
-一键部署.bat           一键部署（中文名，内容与 deploy.bat 相同）
+一键部署.bat           推荐部署入口：用 cmd /k 运行 deploy.bat，窗口永不自动关闭
+deploy.bat            实际部署脚本（ASCII 备用名，可单独运行，结束按任意键退出）
 install-service.bat   安装 NSSM 服务；uninstall-service.bat 卸载
 stop-service.bat      精确停止旧实例
 install-autostart.bat 计划任务开机自启（备选方案）
@@ -37,7 +37,7 @@ logs/                 运行日志（不进 Git）
 
 1. 安装 Node.js：Windows 7 用 v12.22.12，安装时勾选 `Add to PATH`。
 2. 把发布包解压到固定目录，例如 `D:\ProjectGanttBoard`。
-3. 右键 `deploy.bat`（或 `一键部署.bat`）→「以管理员身份运行」。一次完成：停旧实例 → 卸旧服务 → 装 NSSM 服务 → 开机自启 → 防火墙放行 → 启动 → 校验版本。
+3. 右键 `一键部署.bat`（推荐；或 `deploy.bat`，执行同一套部署）→「以管理员身份运行」。一次完成：停旧实例 → 卸旧服务 → 装 NSSM 服务 → 开机自启 → 防火墙放行 → 启动 → 校验版本。`一键部署.bat` 用 `cmd /k` 托底，部署结束或中途出错窗口都不会自动关闭。
 4. 本机打开 `http://127.0.0.1:8080`，同事访问 `http://本机IP:8080`；端口在 `port.txt` 配置，改完重跑部署脚本。
 
 从仓库源码直接运行（调试用）：
@@ -66,7 +66,7 @@ node server.js --port 8080
 
 ## 版本管理与回退
 
-- 每个发布版本都有 **Git tag**（`v3.8.0` ~ `v3.8.3`）与一条 `CHANGELOG.md` 更新说明。
+- 每个发布版本都有 **Git tag**（`v3.8.0` ~ `v3.8.5`）与一条 `CHANGELOG.md` 更新说明。
 - 部署机上回退：取对应 tag 的代码或历史发布包，只覆盖程序文件（`index.html`、`server.js`、各 `.bat`、`manual.pdf` 等），重跑 `deploy.bat`，客户端 Ctrl+F5；**不要覆盖 `data/`、`port.txt`、已配好的 `auth.json`**。
 - 查看 / 导出历史版本：`git checkout v3.8.2` 或 `git archive v3.8.2`。
 - 每次发布的固定流程见 [`CHANGELOG.md`](CHANGELOG.md)「版本管理约定」。
@@ -75,6 +75,7 @@ node server.js --port 8080
 
 | 版本 | 主要内容 |
 |---|---|
+| v3.8.5 | `一键部署.bat` 改为 `cmd /k` 永不自动关闭入口；`deploy.bat` 结束分支统一 `call :halt` |
 | v3.8.4 | 一键部署修复版本检查中断/窗口提前关闭并保持窗口；默认配置更新为 loose 与指定角色表 |
 | v3.8.3 | 纯展示图例禁止点击光标；选择模式按钮改名「选择模式：单选 / 多选」 |
 | v3.8.2 | 甘特控件紧贴日期表头上方不另起行；单选归筛选行右端；图例按方案 A 精简 |

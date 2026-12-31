@@ -4039,7 +4039,8 @@
         </g>
       </svg>
       <ul>
-        <li>右键 <code>deploy.bat</code>（或 <code>一键部署.bat</code>，两者相同）→「以管理员身份运行」，一次完成停用旧实例、安装 NSSM 服务、设为开机自启动、防火墙放行、启动与版本校验。</li>
+        <li>右键 <code>一键部署.bat</code>（推荐；或 <code>deploy.bat</code>，执行同一套部署）→「以管理员身份运行」，一次完成停用旧实例、安装 NSSM 服务、设为开机自启动、防火墙放行、启动与版本校验。</li>
+        <li><b>窗口不会自动关闭</b>：<code>一键部署.bat</code> 用 <code>cmd /k</code> 运行 <code>deploy.bat</code>，部署成功、未完全成功、前置检查失败或脚本中途出错，窗口都会停在结果上，看完后手动关闭或输入 <code>exit</code>；单独运行 <code>deploy.bat</code> 时结束会提示按任意键退出。</li>
         <li>部署结果直接在命令行窗口完整展示（含安装明细关键行与访问地址），同时存档到 <code>部署结果.txt</code> 便于留档，无需另开文件；更细的过程在 <code>logs/install-detail.log</code>，服务日志在 <code>logs/service.log</code>。</li>
         <li>服务名 <b>ProjectGanttBoard</b>，可在 services.msc 查看；端口由 <code>port.txt</code> 配置，改完重跑一键部署即可。</li>
         <li><b>升级</b>：替换 <code>index.html</code>、<code>server.js</code>、<code>config.json</code> 及帮助资源，再跑一次一键部署；客户端按 Ctrl+F5，顶部版本号应与新包一致。</li>
