@@ -9,6 +9,7 @@
 3. 生成 `/workspace/ProjectGanttBoard.zip`（当前版）与 `/workspace/releases/ProjectGanttBoard-v<版本>.zip`（历史留存，不覆盖旧文件）。
 4. 覆盖资料库中同一份交付文件，版本号与页面顶栏的「版本 x」一致。
 5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
+6. 编码规范：`index.html`、`server.js`、`*.json`、`*.md` 与 `README.txt` / `更新说明.txt` 一律 UTF-8（两个纯文本说明带 BOM + CRLF，兼顾 Win7 记事本与在线预览）；**各 `.bat` 必须保持 GBK/CRLF**，因为中文系统 cmd 按 ANSI 解析，转 UTF-8 会让中文注释与提示变乱码甚至首行报错。
 
 ## v3.8.0（3.8.0-service）· 2026-12-30（当前）
 
@@ -22,6 +23,7 @@ Git tag `v3.8.0`，服务端构建版本 `3.8.0-service`（`-service` 是构建�
 | 默认视图 | 修复 `auth.json` 的 `defaultView` 未生效：`defaultView` 优先于冲突的 `hiddenViews`（服务端 `authConfig` 与前端 `normalizedHiddenViews` 双重归一）；改昵称换角色、或点「重新载入权限」改了本角色默认视图，都会自动重套一次；未配置 `defaultView` 的角色按甘特视图处理 |
 | 成员视角 | 由右侧 760px 抽屉 + 遮罩改为**一级视图**：`member-mode` 下整块替换甘特内容区并铺满，无遮罩、无变灰；左 260px 成员列表 + 右侧四组任务明细；`data-gantt-only` 控制甘特专属控件自动隐藏，导出 Excel / 变更日志 / 管理 / 视图 Tab 保留；点任务切回甘特并打开编辑 |
 | 文档 | 页面帮助、5 步引导、PDF 手册 v3.8、`README.txt`、`config.json` / `auth.json` 说明、随包 `更新说明.txt` 同步 |
+| 编码修复 | 发布后发现 `更新说明.txt` / `README.txt` 用 GBK 保存，在按 UTF-8 解码的在线预览里显示为黑菱形乱码；两文件改为 **UTF-8 带 BOM + CRLF**，Win7 记事本与在线预览均可正常打开。`.bat` 仍保持 GBK/CRLF 不变。此修复在同一 `v3.8.0` 标签内，程序文件无改动 |
 
 **兼容性**：`config.json` 默认仍是 `authMode: off`，老部署升级零感知；`defaultView` / `hiddenViews` 只是 `auth.json` 的可选字段，不填行为不变。权限能力矩阵、写接口校验、SSE/审计/历史/备份逻辑均未改动。
 

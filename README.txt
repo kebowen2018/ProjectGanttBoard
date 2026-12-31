@@ -1,59 +1,59 @@
-��Ŀ���ȿ��� 3.8.0-service �����
+﻿项目进度看板 3.8.0-service 部署包
 ========================================================
 
-���״ΰ�װ��һ����ɣ���
-1. ��װ Node.js��Windows 7 �� v12.22.12����װʱ��ѡ Add to PATH��
-2. �ѱ�����ѹ���̶�Ŀ¼������ D:\ProjectGanttBoard��
-3. �Ҽ� deploy.bat���� һ������.bat��������ͬ�������Թ���Ա�������С���
-   һ����ɣ�ͣ�þ�ʵ�� �� ж�ؾɷ��� �� ��װ NSSM ���� �� ��Ϊ����������
-            �� ����ǽ���� �� �������� �� У��汾��
-4. ����嵥����װ�ؼ����衢���ʵ�ַ�����ս���ȫ��ֱ����ʾ�������д��ڣ�
-   �����������ļ���ͬһ���嵥�浵�� ������.txt��������ϸ�� logs\install-detail.log��
-   ������־�� logs\service.log��
-5. ������� http://127.0.0.1:8080��ͬ���� http://����IP:8080 ���ʡ�
-   ������ ProjectGanttBoard������ services.msc �鿴���˿��� port.txt ���á�
+【首次安装（一次完成）】
+1. 安装 Node.js：Windows 7 用 v12.22.12，安装时勾选 Add to PATH。
+2. 把本包解压到固定目录，例如 D:\ProjectGanttBoard。
+3. 右键 deploy.bat（或 一键部署.bat，两者相同）→「以管理员身份运行」。
+   一次完成：停用旧实例 → 卸载旧服务 → 安装 NSSM 服务 → 设为开机自启动
+            → 防火墙放行 → 启动服务 → 校验版本。
+4. 检查清单、安装关键步骤、访问地址与最终结论全部直接显示在命令行窗口，
+   无需再另开文件；同一份清单存档到 部署结果.txt，完整明细在 logs\install-detail.log，
+   运行日志在 logs\service.log。
+5. 浏览器打开 http://127.0.0.1:8080，同事用 http://本机IP:8080 访问。
+   服务名 ProjectGanttBoard，可在 services.msc 查看；端口由 port.txt 配置。
 
-����������Ҫ����
-ֻ�滻 index.html��server.js��config.json��manual.pdf��deploy.bat �ȳ����ļ���
-��Ҫ���� data Ŀ¼���ѸĹ��� port.txt���°����� auth.json���������ɫ���Ĳ���Ҳ��Ҫ��������
-����һ�� deploy.bat���ͻ��˰� Ctrl+F5��ҳ�涥����ʾ���汾 3.8.0-service����Ϊ��Ч��
-��Ҫ���˾ɰ汾ʱ����������˵��.txt�������ʷ�汾���븲�ǲ��衣
+【升级（重要）】
+只替换 index.html、server.js、config.json、manual.pdf、deploy.bat 等程序文件，
+不要覆盖 data 目录与已改过的 port.txt；新包若带 auth.json，已配过角色表的部署也不要覆盖它。
+再跑一次 deploy.bat。客户端按 Ctrl+F5，页面顶部显示「版本 3.8.0-service」即为生效。
+需要回退旧版本时，见「更新说明.txt」里的历史版本包与覆盖步骤。
 
-������������3.8����
-1. һ������İ�װ��ϸ�ؼ�������ȫ�����ֱ���� bat ����չʾ��������.txt �����浵��
-2. ���������Ƴ���פ�����ݡ������롸����˭������������ǰȨ�޸��ڡ�ƫ�á���鿴��
-   �����˰󶨣�����˭��Ҳ�Ƶ���ƫ�á����ǳ����������Ȩ�޽������ݣ���
-3. ѡ��ģʽ���شӡ�ƫ�á������Ƶ����������Ϸ�������������ѡ / ��ѡ����һ�¼��С�
-4. �޸�Ĭ�ϳ�Ա�ӽǣ���ɫ��ҳ��ʱ�� auth.json �� defaultView �Զ������Ա�ӽǣ�
-   defaultView �� hiddenViews ��ͻʱ�� defaultView Ϊ׼�����ǳƻ���ɫ���Զ�����һ�Ρ�
-5. ��Ա�ӽ����Ҳ�����Ϊһ����ͼ�������滻�����������������������֡��ޱ�ң�
-   ����Ա�б� + �Ҳ�����������ϸ����ͼ�����ظ���ר���ؼ�����������/��־/������
-6. ������塢5 ��������PDF �ֲ��������ļ�˵��ͬ�����µ� 3.8 �档
-7. �汾���ۣ�ÿ�������汾һ�� Git tag��һ�� releases ��ʷ����һ������˵����
-   ���������˵��.txt��д�������¼����˲��衣
+【本版新增（3.8）】
+1. 一键部署的安装明细关键步骤与全部结果直接在 bat 窗口展示，部署结果.txt 仅作存档。
+2. 顶栏精简：移除常驻「身份」胶囊与「我是谁？」下拉；当前权限改在「偏好」里查看，
+   负责人绑定（我是谁）也移到「偏好」，昵称输入框保留（权限解析依据）。
+3. 选择模式开关从「偏好」下拉移到甘特区域上方工具条，「单选 / 多选」点一下即切。
+4. 修复默认成员视角：角色打开页面时按 auth.json 的 defaultView 自动进入成员视角；
+   defaultView 与 hiddenViews 冲突时以 defaultView 为准；改昵称换角色后自动重套一次。
+5. 成员视角由右侧抽屉改为一级视图：整块替换甘特内容区并铺满，无遮罩、无变灰，
+   左侧成员列表 + 右侧四组任务明细；视图内隐藏甘特专属控件，保留导出/日志/管理。
+6. 帮助面板、5 步引导、PDF 手册与配置文件说明同步更新到 3.8 版。
+7. 版本留痕：每个发布版本一个 Git tag、一份 releases 历史包与一条更新说明；
+   随包「更新说明.txt」写明变更记录与回退步骤。
 
-���ļ�˵����
-index.html / server.js   ǰ�������������������������
-config.json              ȫ��ֻ�����ã�selectMode��tourEnabled��timezone��authMode�����ĺ�������Ч
-auth.json                ��ɫ������ authMode=loose/strict ʱ��Ч�����ĺ���ȼ��أ�������ͬ��
-                         ���� defaultView ָ����ɫĬ����ͼ��gantt/member����hiddenViews �������
-manual.pdf               ��������ʹ���ֲᣨ���������Ҳ�����أ�
-����˵��.txt             �汾�����¼����˲��裨GBK ���룬��ֱ���ü��±�����
-deploy.bat / һ������.bat һ������ű���GBK ���룬����ע�ͣ�
-install-service.bat      ��װϸ��ʵ�֣���һ������ű����ã�Ҳ�ɵ�������
-stop-service.bat         ��ȷֹͣ��ʵ����uninstall-service.bat ж�ط���
-port.txt                 �˿����ã�Ĭ�� 8080
-vendor\                  SheetJS �� NSSM��win32/win64��
-data\                    ����Ŀ¼��ÿ����Ŀһ�� p_<ID> ��Ŀ¼������ʱ����
+【文件说明】
+index.html / server.js   前后端主程序（零第三方后端依赖）
+config.json              全局只读配置（selectMode、tourEnabled、timezone、authMode），改后重启生效
+auth.json                角色表（仅 authMode=loose/strict 时生效），改后可热加载，不参与同步
+                         可用 defaultView 指定角色默认视图（gantt/member），hiddenViews 隐藏入口
+manual.pdf               离线中文使用手册（帮助面板里也可下载）
+更新说明.txt             版本变更记录与回退步骤（UTF-8 带 BOM，记事本/预览均可看）
+deploy.bat / 一键部署.bat 一键部署脚本（GBK 编码，中文注释）
+install-service.bat      安装细节实现，由一键部署脚本调用；也可单独排障
+stop-service.bat         精确停止旧实例；uninstall-service.bat 卸载服务
+port.txt                 端口配置，默认 8080
+vendor\                  SheetJS 与 NSSM（win32/win64）
+data\                    数据目录：每个项目一个 p_<ID> 子目录，升级时保留
 
-���������⡿
-ҳ�滹�Ǿɰ棺Ctrl+F5���������汾���� /api/version���Բ��������� deploy.bat��
-�˿ڱ�ռ�ã�netstat -ano �� PID����� port.txt ������ deploy.bat��
-�����ļ������룺���� deploy.bat��ASCII ����������������ȫ��ͬ��
-����Ȩ�ޣ��� config.json �� authMode Ϊ loose ����� auth.json �� roles������һ�� deploy.bat��
-          Ĭ�� off�������������˿ɸġ���ɰ���ȫһ�¡�����ǰ����Ȱ�ʵ�ʳ�Ա��� roles��
-��ť�����ˣ�����ƫ�á���ĵ�ǰȨ�ޣ��ǳ����� auth.json һ�£�����Ա����㡸���� - ��������Ȩ�ޡ���
-Ĭ�ϳ�Ա�ӽ�û��Ч��ȷ�� defaultView д���Ǹ��ǳ�ʵ�����еĽ�ɫ��ûд�� roles ������ defaultRole����
-          �� hiddenViews û�Ѹ���ͼ��ڲ���������ͻʱ�� defaultView Ϊ׼��
-��־ʱ��� 8 Сʱ��������ʱ����ʾ������ͳһ�ھ����� config.json �� timezone ����������
-�������Win7 �� Chrome 109 �� Firefox 115 ESR����֧�� IE��
+【常见问题】
+页面还是旧版：Ctrl+F5；看顶部版本号与 /api/version，仍不对则重跑 deploy.bat。
+端口被占用：netstat -ano 查 PID，或改 port.txt 后重跑 deploy.bat。
+中文文件名乱码：请用 deploy.bat（ASCII 备用名），功能完全相同。
+启用权限：改 config.json 的 authMode 为 loose 并填好 auth.json 的 roles，再跑一次 deploy.bat；
+          默认 off，不启用则人人可改、与旧版完全一致。启用前务必先把实际成员填进 roles。
+按钮不见了：看「偏好」里的当前权限，昵称需与 auth.json 一致；管理员改完点「管理 - 重新载入权限」。
+默认成员视角没生效：确认 defaultView 写的是该昵称实际命中的角色（没写进 roles 的人用 defaultRole），
+          且 hiddenViews 没把该视图入口藏起来；冲突时以 defaultView 为准。
+日志时间差 8 小时：按本机时区显示；若需统一口径，改 config.json 的 timezone 后重启服务。
+浏览器：Win7 用 Chrome 109 或 Firefox 115 ESR，不支持 IE。
