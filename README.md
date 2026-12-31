@@ -51,7 +51,7 @@ node server.js --port 8080
 
 ## 权限模式（可选）
 
-`config.json` 的 `authMode` 默认 `off`（人人可改，老行为）：`loose` 按昵称查 `auth.json` 角色表；`strict` 预留给账号登录。角色四级：
+`config.json` 的 `authMode` 可为 `off` / `loose` / `strict`。**本包默认 `loose`**（按昵称查 `auth.json` 角色表，未列出的昵称走 `defaultRole`）；`off` 为不校验，`strict` 预留给账号登录。角色四级：
 
 | 角色 | 能力 |
 |---|---|
@@ -61,6 +61,8 @@ node server.js --port 8080
 | admin 系统管理 | 以上 + 重置示例数据、重新载入权限 |
 
 改完 `auth.json` 点「管理 → 重新载入权限」即可热加载，无需重启。
+
+本包 `auth.json` 当前配置：`admin → admin`、`boss → viewer`、`defaultRole: manager`；`defaultView.manager: member`（成员默认进成员视角），`hiddenViews.viewer: [member]`（只读不显示成员视角）。`defaultRole` 为 `manager` 时，未写进 `roles` 的昵称都拥有项目管理权限，正式使用前请把实际成员填进 `roles`。
 
 ## 版本管理与回退
 
@@ -73,6 +75,7 @@ node server.js --port 8080
 
 | 版本 | 主要内容 |
 |---|---|
+| v3.8.4 | 一键部署修复版本检查中断/窗口提前关闭并保持窗口；默认配置更新为 loose 与指定角色表 |
 | v3.8.3 | 纯展示图例禁止点击光标；选择模式按钮改名「选择模式：单选 / 多选」 |
 | v3.8.2 | 甘特控件紧贴日期表头上方不另起行；单选归筛选行右端；图例按方案 A 精简 |
 | v3.8.1 | 甘特控件独立行（后被 3.8.2 替代）；说明文件改 UTF-8 BOM 修乱码 |

@@ -11,7 +11,21 @@
 5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
 6. 编码规范：`index.html`、`server.js`、`*.json`、`*.md` 与 `README.txt` / `更新说明.txt` 一律 UTF-8（两个纯文本说明带 BOM + CRLF，兼顾 Win7 记事本与在线预览）；**各 `.bat` 必须保持 GBK/CRLF**，因为中文系统 cmd 按 ANSI 解析，转 UTF-8 会让中文注释与提示变乱码甚至首行报错。
 
-## v3.8.3（3.8.3-service）· 2026-12-31（当前）
+## v3.8.4（3.8.4-service）· 2026-12-31（当前）
+
+Git tag `v3.8.4`，服务端构建版本 `3.8.4-service`。修复一键部署窗口提前关闭，并按指定内容更新随包默认配置。
+
+| 项 | 变更 |
+|---|---|
+| 一键部署 | 版本检查一行原来的 `for /f ... in ('powershell ... DownloadString('http://...') ...')` 存在单引号嵌套与括号，Win7 cmd 解析失败会中断脚本、窗口直接关闭，导致看不到结果；改为 PowerShell 直接输出到 `logs\version.tmp` 再 `set /p` 读取（用后即删）。成功、未完全成功、前置检查失败三个结束分支统一提示「本窗口不会自动关闭；看完结果后按任意键才退出」，窗口标题固定为「项目进度看板 · 一键部署」 |
+| 默认配置 | 按用户指定的两份文件替换：`config.json` 的 `authMode` 改为 `loose`；`auth.json` 为 `admin→admin`、`boss→viewer`、`defaultRole: manager`、`defaultView.manager: member`、`hiddenViews.viewer: [member]`。升级时已配过角色表的部署不要覆盖 `auth.json` |
+| 文档 | 页面帮助「权限模式」、PDF 手册 v3.8.4（增补窗口保持打开与默认配置说明）、`README.txt`、`README.md`、随包 `更新说明.txt` 同步；`CHANGELOG.md` 记录本版 |
+
+**兼容性**：程序逻辑除版本检查写法外无改动；配置默认为 `loose`，与之前 `off` 的默认不同，未写进 `roles` 的昵称按 `defaultRole: manager` 处理，建议正式使用前把实际成员填进 `roles`。
+
+**验证**：`config.json` / `auth.json` 均为合法 JSON；以本包配置启动服务，`/api/config` 对 `admin` 返回 admin、`boss` 返回 viewer、其他昵称返回 manager 且 `defaultView.manager=member`；off/loose 回归与页面加载正常，控制台无异常；`deploy.bat` 与 `一键部署.bat` 字节一致、GBK/CRLF、三处 pause 前均有提示。
+
+## v3.8.3（3.8.3-service）· 2026-12-31
 
 Git tag `v3.8.3`，服务端构建版本 `3.8.3-service`。按试用反馈微调图例禁止光标与选择模式按钮文案。
 

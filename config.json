@@ -2,7 +2,7 @@
   "selectMode": "single",
   "tourEnabled": true,
   "timezone": "auto",
-  "authMode": "off",
+  "authMode": "loose",
   "_说明": "全局只读配置，改完需重启服务（重跑 deploy.bat 或 net stop/start ProjectGanttBoard）才生效。",
   "_selectMode": "single=单选（状态图例、项目选择、负责人/阶段/优先级筛选均为单选），multi=多选累积。个人可在工具条点「☐ 单选 / ☑ 多选」临时覆盖，设置记在本机浏览器。",
   "_tourEnabled": "true=首次打开显示 5 步引导；false=全员关闭首次引导（帮助按钮里仍可手动重播）。",

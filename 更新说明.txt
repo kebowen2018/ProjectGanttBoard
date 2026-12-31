@@ -1,36 +1,46 @@
 ﻿项目进度看板 · 版本更新说明
 ========================================================
-当前版本：3.8.3-service（2026-12-31）
-完整历史见部署包同目录仓库的 CHANGELOG.md；每个发布版本都有 Git tag 与
+当前版本：3.8.4-service（2026-12-31）
+完整历史见 CHANGELOG.md；每个发布版本都有 Git tag、GitHub Release 与
 releases 目录下的历史包，可随时回退。
 
-【3.8.3-service 本版变更】
-1. 纯展示图例（预计工期、周末灰底）鼠标效果改为「禁止点击」光标
-   （not-allowed），与可点击的状态色块（手型光标）明显区分。
-2. 选择模式按钮名称改为「选择模式：单选」/「选择模式：多选」（位于筛选行
-   右端、清除筛选右侧），点击即切。
-3. 页面帮助、5 步引导、PDF 手册 v3.8.3、README 同步更新。
-兼容性：仅光标与按钮文案调整，权限、协同、数据格式与部署流程均未改动，
-authMode 默认 off，升级零感知。
+【3.8.4-service 本版变更】
+1. 一键部署修复：版本检查一行原来的批处理写法在 Win7 命令行解析失败，
+   会导致脚本中途退出、窗口自动关闭，看不到结果；已改为更稳妥的读取方式。
+   三个结束分支统一提示「本窗口不会自动关闭；看完结果后按任意键才退出」，
+   窗口标题固定为「项目进度看板 · 一键部署」。
+2. 随包默认配置按你给的两份文件更新：
+   config.json：authMode=loose（其余 selectMode=single、tourEnabled=true、
+   timezone=auto 不变）；
+   auth.json：roles 里 admin→admin、boss→viewer，defaultRole=manager，
+   defaultView.manager=member（成员默认进成员视角），
+   hiddenViews.viewer=[member]（只读不显示成员视角）。
+   注意：升级已有部署时，如已配过自己的 auth.json，请勿覆盖它；
+   defaultRole=manager 表示未写进 roles 的昵称都拥有项目管理权限，
+   正式使用前请把实际成员补进 roles。
+3. 页面帮助、PDF 手册 v3.8.4、README 同步更新。
+兼容性：除版本检查写法外程序逻辑未改；默认权限模式由 off 变为 loose，
+未列出的昵称按 defaultRole=manager 处理，请按实际人员配置 roles。
 
 【历史版本摘要】
+3.8.3-service  纯展示图例禁止点击光标、选择模式按钮改名
+               「选择模式：单选 / 多选」。
 3.8.2-service  甘特控件紧贴甘特日期上方不另起行、单选开关归筛选行右端、
-               图例按方案 A 精简（◆/★ 释义并入筛选复选框）。
-3.8.1-service  甘特控件独立操作行、纯展示图例光标、说明文件改 UTF-8 BOM。
+               图例按方案 A 精简。
+3.8.1-service  甘特控件独立操作行、纯展示图例光标、随包说明改 UTF-8 BOM。
 3.8.0-service  一键部署结果窗口展示、顶栏精简、偏好收纳、默认成员视角
                修复、成员视角全屏化、建立 Git 版本留痕。
-3.7.0-service  可选权限（authMode off/loose/strict、4 级角色、auth.json
-               热加载、deny 日志）、界面分层与管理下拉、能力校验修复。
+3.7.0-service  可选权限（authMode、4 级角色、auth.json 热加载、deny 日志）、
+               界面分层与管理下拉。
 3.6.1          审计/历史时间早 8 小时修复，统一 fmtStamp 时间口径。
 3.6.0          默认单选+模式开关、抓手拖轴、一键部署、帮助三件套、
                字段自定义全量、导出 PNG 竖线修复、审计字段明细。
 3.5.0          多项目视图下插入任务位置错乱修复。
-早期迭代        Excel 进度表 → 局域网协同 Web 版、NSSM 服务化、多项目、
+早期迭代       Excel 进度表 → 局域网协同 Web 版、NSSM 服务化、多项目、
                CPM 关键任务、里程碑、成员视角、跨项目聚合等。
-说明：3.8.0 之前是按迭代记录补写的变更摘要，没有可 checkout 的代码快照。
 
 【如何回退到旧版本】
-1. 取对应版本的历史发布包（releases/ProjectGanttBoard-v<版本>.zip），
+1. 取对应版本的历史发布包（GitHub Release 附件或 releases 目录），
    或从 Git 仓库 git checkout v<版本> 得到该版程序文件。
 2. 只覆盖 index.html、server.js、各 .bat、manual.pdf、更新说明.txt 等
    程序文件，重跑 deploy.bat，客户端按 Ctrl+F5。

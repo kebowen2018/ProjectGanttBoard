@@ -4044,7 +4044,7 @@
         <li>服务名 <b>ProjectGanttBoard</b>，可在 services.msc 查看；端口由 <code>port.txt</code> 配置，改完重跑一键部署即可。</li>
         <li><b>升级</b>：替换 <code>index.html</code>、<code>server.js</code>、<code>config.json</code> 及帮助资源，再跑一次一键部署；客户端按 Ctrl+F5，顶部版本号应与新包一致。</li>
         <li>Win7 需 Node.js 12.22.12 与 Chrome 109 / Firefox 115 ESR；不支持 IE。</li>
-        <li><b>启用权限（可选）</b>：<code>config.json</code> 的 <code>authMode</code> 默认 <code>off</code>（老部署零感知）；改为 <code>loose</code> 后按昵称查服务端 <code>auth.json</code> 的角色表，重启服务生效。<code>strict</code> 为访问码登录预留，当前解析同 loose。</li>
+        <li><b>权限模式</b>：<code>config.json</code> 的 <code>authMode</code> 可为 <code>off</code>（不校验）/ <code>loose</code> / <code>strict</code>；本包默认 <code>loose</code>，按昵称查服务端 <code>auth.json</code> 的角色表（未列出的昵称走 <code>defaultRole</code>），重启服务生效。<code>strict</code> 为访问码登录预留，当前解析同 loose。</li>
         <li><code>auth.json</code> 独立于 <code>data\</code>：<code>roles</code> 按昵称写 viewer/editor/manager/admin，<code>defaultRole</code> 是没列出的人的兜底；改完点「管理 → 重新载入权限」即热加载，无需重启。<code>defaultView</code> 可指定角色默认视图（gantt / member），<code>hiddenViews</code> 可隐藏视图入口（不建议）；两者冲突时以 <code>defaultView</code> 为准。</li>
         <li><b>身份即昵称</b>：昵称必须与 <code>roles</code> 里的名字完全一致，改昵称即可变换角色（防误不防冒充）；需要不可否认的身份时再升级到账号登录。离线双击本地 HTML 属本机自用，无权限控制。</li>
       </ul>

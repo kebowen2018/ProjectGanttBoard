@@ -1,4 +1,4 @@
-﻿项目进度看板 3.8.3-service 部署包
+﻿项目进度看板 3.8.4-service 部署包
 ========================================================
 
 【首次安装（一次完成）】
@@ -16,16 +16,22 @@
 【升级（重要）】
 只替换 index.html、server.js、config.json、manual.pdf、deploy.bat 等程序文件，
 不要覆盖 data 目录与已改过的 port.txt；新包若带 auth.json，已配过角色表的部署也不要覆盖它。
-再跑一次 deploy.bat。客户端按 Ctrl+F5，页面顶部显示「版本 3.8.3-service」即为生效。
+再跑一次 deploy.bat。客户端按 Ctrl+F5，页面顶部显示「版本 3.8.4-service」即为生效。
 需要回退旧版本时，见「更新说明.txt」里的历史版本包与覆盖步骤。
 
-【本版调整（3.8.3）】
-1. 纯展示图例（预计工期、周末灰底）的鼠标效果改为「禁止点击」光标
-   （not-allowed），与可点击的状态色块（手型光标）明显区分。
-2. 选择模式按钮名称改为「选择模式：单选」/「选择模式：多选」。
-3. 帮助面板、5 步引导、PDF 手册 v3.8.3、README 同步更新。
+【本版调整（3.8.4）】
+1. 一键部署修复：版本检查一行的批处理引号嵌套在 Win7 cmd 下会解析失败，
+   导致脚本提前中止、窗口自动关闭；改为 PowerShell 输出到临时文件再读取。
+   三个结束分支统一提示「本窗口不会自动关闭」，看完结果按任意键才退出；
+   窗口标题固定为「项目进度看板 · 一键部署」。
+2. 默认配置更新为本包指定的 config.json 与 auth.json：
+   authMode=loose；roles: admin→admin、boss→viewer；defaultRole=manager；
+   defaultView.manager=member（成员默认进成员视角）；hiddenViews.viewer=[member]。
+   升级时已配过角色表的部署不要覆盖 auth.json。
+3. 帮助面板、PDF 手册 v3.8.4、README 同步更新。
 
 【历史版本】
+3.8.3  纯展示图例禁止点击光标、选择模式按钮改名「选择模式：单选 / 多选」。
 3.8.2  甘特控件紧贴日期表头上方不另起行、单选开关归筛选行右端、
        图例按方案 A 精简（◆/★ 释义并入筛选复选框）。
 3.8.1  甘特控件独立操作行、纯展示图例光标、说明文件改 UTF-8 BOM。
@@ -52,8 +58,10 @@ data\                    数据目录：每个项目一个 p_<ID> 子目录，�
 页面还是旧版：Ctrl+F5；看顶部版本号与 /api/version，仍不对则重跑 deploy.bat。
 端口被占用：netstat -ano 查 PID，或改 port.txt 后重跑 deploy.bat。
 中文文件名乱码：请用 deploy.bat（ASCII 备用名），功能完全相同。
-启用权限：改 config.json 的 authMode 为 loose 并填好 auth.json 的 roles，再跑一次 deploy.bat；
-          默认 off，不启用则人人可改、与旧版完全一致。启用前务必先把实际成员填进 roles。
+权限模式：config.json 的 authMode 可为 off / loose / strict，本包默认 loose；
+          按昵称查 auth.json 的 roles，未列出的昵称走 defaultRole。改完重跑 deploy.bat 生效。
+          本包 auth.json 为 admin→admin、boss→viewer、defaultRole→manager；
+          正式使用前务必先把实际成员填进 roles，否则未列出的昵称都按 defaultRole 处理。
 按钮不见了：看「偏好」里的当前权限，昵称需与 auth.json 一致；管理员改完点「管理 - 重新载入权限」。
 默认成员视角没生效：确认 defaultView 写的是该昵称实际命中的角色（没写进 roles 的人用 defaultRole），
           且 hiddenViews 没把该视图入口藏起来；冲突时以 defaultView 为准。

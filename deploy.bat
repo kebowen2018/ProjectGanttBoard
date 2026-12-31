@@ -1,4 +1,5 @@
 @echo off
+title 项目进度看板 · 一键部署
 rem ==========================================================================
 rem  项目进度看板 · 一键部署（Windows 7 / 10 / 11）
 rem  用法：右键本文件，选择「以管理员身份运行」。
@@ -137,7 +138,12 @@ if errorlevel 1 (
 )
 
 set "VERSIONJSON="
-for /f "delims=" %%v in ('powershell -NoProfile -ExecutionPolicy Bypass -Command "try { (New-Object Net.WebClient).DownloadString('http://127.0.0.1:%PORT%/api/version') } catch { '' }"') do set "VERSIONJSON=%%v"
+set "VFILE=%APPDIR%\logs\version.tmp"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "try { (New-Object Net.WebClient).DownloadString('http://127.0.0.1:%PORT%/api/version') } catch { '' }" > "%VFILE%" 2>nul
+if exist "%VFILE%" (
+  set /p VERSIONJSON=<"%VFILE%"
+  del "%VFILE%" >nul 2>&1
+)
 if not defined VERSIONJSON (
   call :res "  【警告】未能读取版本信息，请查看 logs\service.log"
 ) else (
@@ -173,6 +179,7 @@ if "%ALL_OK%"=="0" (
   echo   服务未启动 → 查看 logs\service.log 与 logs\install-detail.log
   echo   页面仍是旧版 → 客户端按 Ctrl+F5 强制刷新；顶部版本号应与版本接口一致
   echo.
+  echo   本窗口不会自动关闭；看完结果后按任意键才退出。
   pause
   exit /b 1
 )
@@ -183,6 +190,7 @@ echo   浏览器打开 http://127.0.0.1:%PORT% 即可使用。
 echo   客户端首次访问或升级后请按一次 Ctrl+F5 绕过浏览器缓存。
 echo   Windows 7 建议使用 Chrome 109 或 Firefox 115 ESR，不支持 IE。
 echo.
+ echo   本窗口不会自动关闭；看完结果后按任意键才退出。
 pause
 exit /b 0
 
@@ -191,6 +199,7 @@ echo.
 call :res "【部署中止】前置检查未通过，未对现有服务做任何修改。"
 echo   详细排查提示见上方【失败】项，或查看 logs\install-detail.log
 echo.
+ echo   本窗口不会自动关闭；看完结果后按任意键才退出。
 pause
 exit /b 1
 

@@ -36,7 +36,7 @@ const HISTORY_LIMIT = 30;
 const AUDIT_LIMIT = 2000;
 const HEARTBEAT_MS = 15000;
 // 构建版本：每次改动部署包时递增，用于确认客户端访问到的是新服务
-const BUILD = '3.8.3-service';
+const BUILD = '3.8.4-service';
 
 // 全局只读配置：管理员改 config.json 后重启服务生效，个人可在界面上临时覆盖部分项
 const CONFIG_FILE = path.join(ROOT, 'config.json');
