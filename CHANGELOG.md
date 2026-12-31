@@ -7,7 +7,7 @@
 1. 改完程序 → 更新 `server.js` 里的 `BUILD`、本文件新增一节更新说明、必要时同步 `README.txt`、`更新说明.txt`、`manual.pdf` 与页面帮助。
 2. `git add -A && git commit -m "release: <版本> <一句话>"`，再 `git tag -a v<版本> -m "<版本> <一句话>"`。
 3. 生成 `/workspace/ProjectGanttBoard.zip`（当前版）与 `/workspace/releases/ProjectGanttBoard-v<版本>.zip`（历史留存，不覆盖旧文件）。
-4. 覆盖资料库中同一份交付文件，版本号与页面顶栏的「版本 x」一致。
+4. 交付资料库**按版本号另存新文件**（如 `ProjectGanttBoard-v3.8.3.zip`，不覆盖旧版），便于一眼分辨与随时回退；GitHub 同时打 tag、建 Release 并附同版本 zip。
 5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
 6. 编码规范：`index.html`、`server.js`、`*.json`、`*.md` 与 `README.txt` / `更新说明.txt` 一律 UTF-8（两个纯文本说明带 BOM + CRLF，兼顾 Win7 记事本与在线预览）；**各 `.bat` 必须保持 GBK/CRLF**，因为中文系统 cmd 按 ANSI 解析，转 UTF-8 会让中文注释与提示变乱码甚至首行报错。
 
