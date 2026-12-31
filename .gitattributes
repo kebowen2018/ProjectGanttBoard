@@ -1,0 +1,15 @@
+# Windows 脚本与纯文本文档保持原字节（GBK/CRLF、UTF-8 BOM），禁止换行转换
+*.bat -text
+*.cmd -text
+*.vbs -text
+*.txt -text
+
+# 二进制文件
+*.pdf binary
+*.exe binary
+*.zip binary
+*.xlsx binary
+*.png binary
+
+# 其余文本统一 LF
+* text=auto
