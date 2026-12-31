@@ -276,7 +276,7 @@
     display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
     border-radius: 5px; font-size: 12px; font-weight: 700; white-space: nowrap;
     border: 1.5px solid transparent; user-select: none; letter-spacing: .2px;
-    cursor: default; /* 纯展示图例：常规箭头，明确不可点击 */
+    cursor: not-allowed; /* 纯展示图例：禁止点击光标，明确不可点击 */
   }
   .legend-chip.clickable { cursor: pointer; transition: box-shadow .12s, transform .12s; }
   .legend-chip.clickable:hover { transform: translateY(-1px); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
@@ -585,7 +585,7 @@
     <label class="chk"><input type="checkbox" id="chkDeps"> 依赖线</label>
     <span style="margin-left:auto;color:#6B7789;font-size:11px" id="filterHint">★ = 关键路径任务</span>
     <button class="btn" id="btnClearFilter" style="height:23px;padding:0 8px;font-size:11px">清除筛选</button>
-    <button class="btn mode-btn" id="btnSelectMode" style="height:23px;font-size:11px" title="切换筛选/项目/状态图例的单选或多选模式">☐ 单选</button>
+    <button class="btn mode-btn" id="btnSelectMode" style="height:23px;font-size:11px" title="切换筛选/项目/状态图例的单选或多选模式">选择模式：单选</button>
   </div>
 </div>
 
@@ -3998,7 +3998,7 @@
       <p>浅蓝=预计，深蓝/绿/红/橙=实际状态（按期/提前/延期/进行中），灰底=周末；◆黄色菱形=里程碑节点，★红星=关键任务（CPM 自动判定，可在编辑里改成「始终标记」或「不标记」），两者释义与筛选入口合并在筛选行的「◆ 仅里程碑」「★ 仅关键任务」。</p>` },
     { id: 'filter', title: '③ 筛选与选择模式', html: `
       <h3>筛选、分组与选择模式</h3>
-      <p>状态图例、项目选择、负责人/阶段/优先级筛选共用同一套「选择模式」，点筛选行右端的「☐ 单选 / ☑ 多选」随时切换：</p>
+      <p>状态图例、项目选择、负责人/阶段/优先级筛选共用同一套「选择模式」，点筛选行右端的「选择模式：单选 / 选择模式：多选」随时切换：</p>
       <ul>
         <li><b>单选（默认）</b>：点一次只选一个，再点一次取消；筛选弹层显示为单选按钮，不会误累积。</li>
         <li><b>多选</b>：状态图例点击累积，项目与筛选弹层用复选框；同一维度内是 OR，跨维度是 AND。</li>
@@ -4086,7 +4086,7 @@
     { sel: '#btnAdd', title: '① 新增任务', text: '从这里录入任务：填预计起止日期，实际日期可留空；保存后甘特条与状态会自动算出来。' },
     { sel: '#bodySvg', title: '② 甘特区', text: '拖动甘特条可改期；空白处按住鼠标能像抓手一样左右拖时间轴，Shift+滚轮也能横移。' },
     { sel: '#userName', title: '③ 协同身份', text: '设置昵称让同事看到你，再到「⚙ 偏好 → 我是谁」绑定到负责人，即可使用「我的任务」与成员视角；偏好里也能看到当前权限。' },
-    { sel: '#btnFilterOwner', title: '④ 筛选与模式', text: '按负责人/阶段/优先级筛选；筛选行右端的「☐ 单选 / ☑ 多选」切换选择模式，默认由 config.json 决定。' },
+    { sel: '#btnFilterOwner', title: '④ 筛选与模式', text: '按负责人/阶段/优先级筛选；筛选行右端的「选择模式：单选」切换选择模式，默认由 config.json 决定。' },
     { sel: '#btnImage', title: '⑤ 导出与帮助', text: '导出 Excel / PNG 都跟随当前列表；点「? 使用帮助」可随时重看图文说明、下载 PDF 或重播本引导。' }
   ];
   let tourIdx = -1, tourTarget = null;
@@ -4168,7 +4168,7 @@
   function isMulti() { return state.selectMode === 'multi'; }
   function renderSelectModeBtn() {
     const b = $('btnSelectMode'); if (!b) return;
-    b.innerHTML = isMulti() ? '☑ 多选' : '☐ 单选';
+    b.innerHTML = isMulti() ? '选择模式：多选' : '选择模式：单选';
     b.title = `选择模式：${isMulti() ? '多选累积' : '单选'}（服务端默认：${state.serverSelectMode === 'multi' ? '多选' : '单选'}，来自 config.json）\n状态图例、项目选择与筛选弹层共用；点击切换，个人设置只保存在本机浏览器`;
     b.classList.toggle('on', isMulti());
   }
