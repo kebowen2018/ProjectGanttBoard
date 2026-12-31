@@ -349,12 +349,6 @@
   .pref-line select { width: 100%; height: 26px; margin-top: 3px; padding: 0 6px; border: 1px solid #C5D0E0; border-radius: 4px; background: #fff; color: #233142; font-size: 12px; }
   .pref-sep { height: 1px; background: #E8ECF3; margin: 2px 0; }
   .mode-btn.on { background: #E8F0FC; border-color: #5B9BD5; }
-  /* 甘特专属操作条：紧贴甘特图上方，只放甘特视图用得上的控件 */
-  .gantt-bar {
-    flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
-    padding: 6px 20px; background: #FAFBFD; border-bottom: 1px solid var(--border);
-  }
-  .gantt-bar .tool-tip { margin-left: auto; }
   .mgr-sep { height: 1px; background: #E8ECF3; margin: 3px 2px; }
   .view-row {
     flex: 0 0 auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -578,19 +572,20 @@
     <span class="ms-wrap"><button class="tool-select ms-btn" id="btnFilterOwner" data-ms="owner">全部负责人</button><span class="ms-pop" id="popFilterOwner" style="display:none"></span></span>
     <span class="ms-wrap"><button class="tool-select ms-btn" id="btnFilterStage" data-ms="stage">全部阶段</button><span class="ms-pop" id="popFilterStage" style="display:none"></span></span>
     <span class="ms-wrap"><button class="tool-select ms-btn" id="btnFilterPriority" data-ms="priority">全部优先级</button><span class="ms-pop" id="popFilterPriority" style="display:none"></span></span>
-    <label class="chk"><input type="checkbox" id="filterMilestone"> 仅里程碑</label>
-    <label class="chk"><input type="checkbox" id="filterCritical" title="只看被标记为关键的任务"> 仅关键任务</label>
+    <label class="chk" title="◆ 黄色菱形是里程碑节点标记；勾选后只显示里程碑任务"><input type="checkbox" id="filterMilestone"> ◆ 仅里程碑</label>
+    <label class="chk" title="★ 红星是 CPM 判定的关键路径任务；勾选后只显示关键任务"><input type="checkbox" id="filterCritical"> ★ 仅关键任务</label>
     <label class="chk" title="按维度分组查看，负责人分组可看每人的任务全貌">分组
       <select class="tool-select" id="groupBySel" style="height:19px;padding:0 2px;font-size:11px">
         <option value="">无</option><option value="stage">按阶段</option><option value="owner">按负责人</option>
         <option value="priority">按优先级</option><option value="status">按状态</option>
       </select>
     </label>
-    <label class="chk"><input type="checkbox" id="chkCritical" title="显示/隐藏序号列的红星标记，不影响数据"> 关键标记</label>
+    <label class="chk"><input type="checkbox" id="chkCritical" title="显示/隐藏序号列的红星标记，仅影响显示，不影响筛选与数据"> 关键标记</label>
     <label class="chk"><input type="checkbox" id="chkBaseline"> 基线条</label>
     <label class="chk"><input type="checkbox" id="chkDeps"> 依赖线</label>
     <span style="margin-left:auto;color:#6B7789;font-size:11px" id="filterHint">★ = 关键路径任务</span>
     <button class="btn" id="btnClearFilter" style="height:23px;padding:0 8px;font-size:11px">清除筛选</button>
+    <button class="btn mode-btn" id="btnSelectMode" style="height:23px;font-size:11px" title="切换筛选/项目/状态图例的单选或多选模式">☐ 单选</button>
   </div>
 </div>
 
@@ -617,25 +612,20 @@
       <button class="btn danger" id="btnReset" data-cap="admin:reset" title="危险操作：覆盖当前项目的全部任务">重置示例数据</button>
     </div>
   </div>
-</div>
-
-<!-- 甘特专属操作条：紧贴甘特图上方，成员视角下整条隐藏 -->
-<div class="gantt-bar" data-gantt-only>
-  <span class="bar-label">时间粒度</span>
-  <div class="seg" id="viewSeg">
+  <!-- 甘特专属控件：紧贴甘特图日期表头上方，不另起一行 -->
+  <span class="bar-label" data-gantt-only style="margin-left:auto">时间粒度</span>
+  <div class="seg" id="viewSeg" data-gantt-only>
     <button data-view="day" class="on">日</button>
     <button data-view="week">周</button>
     <button data-view="month">月</button>
   </div>
-  <div class="zoom-wrap">
+  <div class="zoom-wrap" data-gantt-only>
     <span>缩放</span>
     <input type="range" id="zoomRange" min="50" max="200" step="10" value="100">
     <span class="zoom-val" id="zoomVal">100%</span>
   </div>
-  <span class="bar-gap"></span>
-  <button class="btn" id="btnGoToday" title="把甘特时间轴滚动到今天">回到今天</button>
-  <button class="btn mode-btn" id="btnSelectMode" title="切换筛选/项目/状态图例的单选或多选模式">☐ 单选</button>
-  <span class="tool-tip">提示：拖动甘特条改期 · 点击任务行/条形编辑</span>
+  <button class="btn" id="btnGoToday" data-gantt-only title="把甘特时间轴滚动到今天">回到今天</button>
+  <span class="tool-tip" data-gantt-only style="margin-left:4px">提示：拖动甘特条改期 · 点击任务行/条形编辑</span>
 </div>
 
 <main class="gantt-scroll" id="ganttScroll">
@@ -1044,7 +1034,7 @@
     }
   }
 
-  // 选择模式：服务端 config.json 给定默认值，个人可在甘特操作条「单选/多选」临时覆盖并存本机
+  // 选择模式：服务端 config.json 给定默认值，个人可在筛选行右端「单选/多选」临时覆盖并存本机
   const SELECT_MODE_KEY = 'gantt_select_mode_override';
   const TOUR_KEY = 'gantt_tour_v1';
   const HELP_KEY = 'gantt_help_seen_v1';
@@ -2151,9 +2141,7 @@
     html += chip(`进行中 ${sum.counts['进行中']}`, COL.status['进行中'].bg, COL.status['进行中'].fg, COL.status['进行中'].sym, '进行中', true, COL.status['进行中'].border);
     html += chip(`未开始 ${sum.counts['未开始']}`, COL.status['未开始'].bg, COL.status['未开始'].fg, '', '未开始', true, COL.status['未开始'].border);
     html += chip('周末灰底', COL.weekendHead, COL.weekendText, '▤', null, false, '#9CA3AF', '仅图例说明：周末日期列以灰底显示，不可点击');
-    // 纯说明项：不可点击（常规箭头光标）、不带悬浮窗，避免与状态筛选色块混淆
-    html += `<span class="legend-chip" title="仅图例说明：黄色菱形表示里程碑节点，不可点击；筛选请用下方「仅里程碑」" style="background:#EDF2FA;color:#1F3C70;border-color:#9FB3D0"><span class="sym" style="color:#E07B1A">◆</span>里程碑（节点标记）</span>`;
-    html += `<span class="legend-chip" title="仅图例说明：红星表示 CPM 判定的关键路径任务，不可点击；筛选请用下方「仅关键任务」" style="background:#EDF2FA;color:#1F3C70;border-color:#9FB3D0"><span class="sym" style="color:#C00000">★</span>关键任务（CPM 判定）</span>`;
+    // ◆ 里程碑 / ★ 关键任务的释义已并入下方「◆ 仅里程碑」「★ 仅关键任务」筛选复选框，避免重复占一行
     html += `<span class="legend-hint">${state.filterStatus.length ? `已筛选：<b>${esc(state.filterStatus.join('、'))}</b>（再次点击取消）` : (isMulti() ? '点击状态图例可筛选（可多选）' : '点击状态图例可单选筛选')}</span>`;
     dom.legendBand.innerHTML = html;
   }
@@ -4003,14 +3991,14 @@
       <ul>
         <li><b>拖动甘特条</b>：按住预计条或实际条左右拖动即可平移日期，保存后同步给所有成员。</li>
         <li><b>抓手拖轴</b>：在甘特区空白处按住鼠标左右（或上下）拖动时间轴；松开不会误打开编辑。</li>
-        <li><b>回到今天</b>：点「回到今天」快速定位；Shift+滚轮横向移动；甘特操作条上的「日/周/月」与缩放滑块切换粒度。</li>
+        <li><b>回到今天</b>：点「回到今天」快速定位；Shift+滚轮横向移动；紧贴甘特日期上方的「日/周/月」与缩放滑块切换粒度。</li>
         <li><b>点击任务行或条形</b>打开编辑弹窗；日期框右侧「×」或聚焦后按 Delete 可清空（兼容 Chrome 87）。</li>
       </ul>
       <h4>颜色与标记</h4>
-      <p>浅蓝=预计，深蓝/绿/红/橙=实际状态（按期/提前/延期/进行中），灰底=周末，◆黄色菱形=里程碑，★红星=关键任务（CPM 自动判定，可在编辑里改成「始终标记」或「不标记」）。</p>` },
+      <p>浅蓝=预计，深蓝/绿/红/橙=实际状态（按期/提前/延期/进行中），灰底=周末；◆黄色菱形=里程碑节点，★红星=关键任务（CPM 自动判定，可在编辑里改成「始终标记」或「不标记」），两者释义与筛选入口合并在筛选行的「◆ 仅里程碑」「★ 仅关键任务」。</p>` },
     { id: 'filter', title: '③ 筛选与选择模式', html: `
       <h3>筛选、分组与选择模式</h3>
-      <p>状态图例、项目选择、负责人/阶段/优先级筛选共用同一套「选择模式」，点甘特操作条上的「☐ 单选 / ☑ 多选」随时切换：</p>
+      <p>状态图例、项目选择、负责人/阶段/优先级筛选共用同一套「选择模式」，点筛选行右端的「☐ 单选 / ☑ 多选」随时切换：</p>
       <ul>
         <li><b>单选（默认）</b>：点一次只选一个，再点一次取消；筛选弹层显示为单选按钮，不会误累积。</li>
         <li><b>多选</b>：状态图例点击累积，项目与筛选弹层用复选框；同一维度内是 OR，跨维度是 AND。</li>
@@ -4098,7 +4086,7 @@
     { sel: '#btnAdd', title: '① 新增任务', text: '从这里录入任务：填预计起止日期，实际日期可留空；保存后甘特条与状态会自动算出来。' },
     { sel: '#bodySvg', title: '② 甘特区', text: '拖动甘特条可改期；空白处按住鼠标能像抓手一样左右拖时间轴，Shift+滚轮也能横移。' },
     { sel: '#userName', title: '③ 协同身份', text: '设置昵称让同事看到你，再到「⚙ 偏好 → 我是谁」绑定到负责人，即可使用「我的任务」与成员视角；偏好里也能看到当前权限。' },
-    { sel: '#btnFilterOwner', title: '④ 筛选与模式', text: '按负责人/阶段/优先级筛选；甘特操作条上的「☐ 单选 / ☑ 多选」切换选择模式，默认由 config.json 决定。' },
+    { sel: '#btnFilterOwner', title: '④ 筛选与模式', text: '按负责人/阶段/优先级筛选；筛选行右端的「☐ 单选 / ☑ 多选」切换选择模式，默认由 config.json 决定。' },
     { sel: '#btnImage', title: '⑤ 导出与帮助', text: '导出 Excel / PNG 都跟随当前列表；点「? 使用帮助」可随时重看图文说明、下载 PDF 或重播本引导。' }
   ];
   let tourIdx = -1, tourTarget = null;
