@@ -16,14 +16,14 @@ if exist "%~dp0port.txt" set /p PORT=<"%~dp0port.txt"
 net session >nul 2>&1
 if errorlevel 1 (
   echo [ERROR] Administrator rights required. Right click this file and choose "Run as administrator".
-  pause
+  if not defined GANTT_NO_PAUSE pause
   exit /b 1
 )
 
 where node >nul 2>&1
 if errorlevel 1 (
   echo [ERROR] Node.js not found. On Windows 7 install Node.js v12.22.12 and tick "Add to PATH".
-  pause
+  if not defined GANTT_NO_PAUSE pause
   exit /b 1
 )
 for /f "delims=" %%i in ('where node') do (
@@ -39,7 +39,7 @@ if defined PROCESSOR_ARCHITEW6432 set "NSSM=%~dp0vendor\nssm\win64\nssm.exe"
 if not exist "%NSSM%" (
   echo [ERROR] NSSM not found: "%NSSM%"
   echo Please keep the vendor\nssm folder from the deployment package.
-  pause
+  if not defined GANTT_NO_PAUSE pause
   exit /b 1
 )
 if not exist "%~dp0logs" mkdir "%~dp0logs" >nul 2>&1
@@ -57,7 +57,7 @@ if not errorlevel 1 "%NSSM%" remove ProjectGanttBoard confirm >nul 2>&1
 "%NSSM%" install ProjectGanttBoard "%NODE_BIN%"
 if errorlevel 1 (
   echo [ERROR] Failed to create service. See message above.
-  pause
+  if not defined GANTT_NO_PAUSE pause
   exit /b 1
 )
 rem AppDirectory is set, so AppParameters can use a plain relative path (no quotes needed)
@@ -89,7 +89,7 @@ sc query ProjectGanttBoard | findstr /i "RUNNING" >nul
 if errorlevel 1 (
   echo [ERROR] Service did not reach RUNNING state. Check logs\service.log
   echo         (most likely port %PORT% is used by another application).
-  pause
+  if not defined GANTT_NO_PAUSE pause
   exit /b 1
 )
 netstat -ano | findstr /i /c:":%PORT% " | findstr /i "LISTENING" >nul
@@ -111,4 +111,4 @@ echo The page shows its build number in the top bar. Press Ctrl+F5 once on clien
 echo to bypass browser cache after an upgrade.
 echo Browser on Win7: Chrome 109 or Firefox 115 ESR (IE is not supported).
 echo.
-pause
+if not defined GANTT_NO_PAUSE pause

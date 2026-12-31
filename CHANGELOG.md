@@ -11,7 +11,21 @@
 5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
 6. 编码规范：`index.html`、`server.js`、`*.json`、`*.md` 与 `README.txt` / `更新说明.txt` 一律 UTF-8（两个纯文本说明带 BOM + CRLF，兼顾 Win7 记事本与在线预览）；**各 `.bat` 必须保持 GBK/CRLF**，因为中文系统 cmd 按 ANSI 解析，转 UTF-8 会让中文注释与提示变乱码甚至首行报错。
 
-## v3.8.5（3.8.5-service）· 2026-12-31（当前）
+## v3.8.6（3.8.6-service）· 2026-12-31（当前）
+
+Git tag `v3.8.6`，服务端构建版本 `3.8.6-service`。修复部署执行到「正在停用旧实例并重新安装」后脚本提前结束、结果清单不再输出的问题。
+
+| 项 | 变更 |
+|---|---|
+| 安装步骤隔离 | `deploy.bat` 调用 `install-service.bat` 由 `call` 改为独立的 `cmd /c` 子进程，并把返回码显示到窗口与 `部署结果.txt`；子脚本即便异常退出或停在等待按键，父脚本也会继续完成结果校验与清单输出 |
+| 子脚本等待按键 | `install-service.bat` 的 6 处 `pause` 改为 `if not defined GANTT_NO_PAUSE pause`；`deploy.bat` 调用前置 `GANTT_NO_PAUSE=1`，调用后清除，单独运行 `install-service.bat` 仍会按任意键退出 |
+| 安装明细可视化 | `deploy.bat` 不再只筛选关键行，直接把 `logs\install-detail.log` 全文显示在窗口（同时写入 `部署结果.txt`），明细缺失时给出明确警告；定位问题时无需再另开文件 |
+
+**兼容性**：仅部署脚本与版本号调整，`index.html`、`server.js` 逻辑与数据格式未改，升级零感知。
+
+**验证**：`deploy.bat`、`一键部署.bat`、`install-service.bat` 均为 GBK/CRLF；`deploy.bat` 以 `cmd /c` 调用安装脚本并打印返回码；`install-service.bat` 6 处 `pause` 均带 `GANTT_NO_PAUSE` 判断；服务端 `BUILD=3.8.6-service`，`/api/version` 正常。（Windows 实机部署由部署机确认）
+
+## v3.8.5（3.8.5-service）· 2026-12-31
 
 Git tag `v3.8.5`，服务端构建版本 `3.8.5-service`。把 `一键部署.bat` 改成「永不自动关闭」入口，彻底解决部署执行完窗口仍会消失、看不到结果的问题。
 

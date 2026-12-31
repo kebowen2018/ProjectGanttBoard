@@ -15,6 +15,8 @@ rem  升级时只需替换 index.html、server.js 及本包内的资源文件，不要覆盖 data 目录
 rem  和已修改过的 port.txt；重跑本脚本即可完成新版本切换。
 rem  窗口保持：本脚本由「一键部署.bat」启动时不自动关闭（GANTT_KEEP_OPEN=1）；
 rem  直接双击本文件时，三个结束分支都会在结尾等待按键（call :halt），不会闪退。
+rem  install-service.bat 用独立的 cmd /c 子进程调用（并置 GANTT_NO_PAUSE=1），
+rem  即使子脚本异常退出或卡在等待按键，父脚本也能继续输出结果清单。
 rem  注意：本文件以 GBK 编码保存，以适配 Windows 7 中文命令行默认代码页。
 rem ==========================================================================
 setlocal
@@ -101,7 +103,11 @@ call :log "【正常】端口：%PORT%"
 
 echo.
 echo 【安装】正在停用旧实例并重新安装为自启动服务，请稍候…
-call "%~dp0install-service.bat" > "%DETAIL%" 2>&1 < nul
+set "GANTT_NO_PAUSE=1"
+cmd /c ""%~dp0install-service.bat" > "%DETAIL%" 2>&1 < nul"
+set "INSTALL_RC=%ERRORLEVEL%"
+set "GANTT_NO_PAUSE="
+call :res "  【安装】install-service.bat 返回码：%INSTALL_RC%"
 call :log "【安装】install-service.bat 已执行，完整明细见 logs\install-detail.log"
 
 echo.
@@ -109,7 +115,8 @@ echo ------- 安装过程关键步骤（直接显示在本窗口，无需另开文件）-------
 >>"%RESULT%" echo.
 >>"%RESULT%" echo ------- 安装过程完整明细（与下列窗口摘要对应）-------
 if exist "%DETAIL%" type "%DETAIL%" >> "%RESULT%" 2>nul
-if exist "%DETAIL%" type "%DETAIL%" | findstr /i /c:"=== Step" /c:"[OK]" /c:"[ERROR]" /c:"[WARN]"
+if not exist "%DETAIL%" call :res "  【警告】未生成安装明细 logs\install-detail.log"
+if exist "%DETAIL%" type "%DETAIL%"
 
 echo.
 echo ==================== 安装结果一览 ====================

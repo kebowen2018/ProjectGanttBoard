@@ -1,10 +1,21 @@
 ﻿项目进度看板 · 版本更新说明
 ========================================================
-当前版本：3.8.5-service（2026-12-31）
+当前版本：3.8.6-service（2026-12-31）
 完整历史见 CHANGELOG.md；每个发布版本都有 Git tag、GitHub Release 与
 releases 目录下的历史包，可随时回退。
 
-【3.8.5-service 本版变更】
+【3.8.6-service 本版变更】
+1. 修复「执行到【安装】正在停用旧实例…之后脚本就结束、看不到结果」的问题：
+   deploy.bat 调用 install-service.bat 由 call 改为独立的 cmd /c 子进程，
+   并显示返回码；子脚本异常退出时父脚本仍会继续校验并输出结果清单。
+2. install-service.bat 的 6 处 pause 增加 GANTT_NO_PAUSE 判断；由 deploy.bat
+   调用时不等待按键，单独运行 install-service.bat 时仍按任意键退出。
+3. logs\install-detail.log 全文直接显示在窗口并写入 部署结果.txt，
+   哪一步出问题一眼可见。
+4. 页面帮助、PDF 手册 v3.8.6、README 同步更新。
+兼容性：仅部署脚本与版本号调整，程序逻辑与数据格式未改。
+
+【3.8.5-service 变更摘要】
 1. 彻底解决「一键部署执行完窗口自动关闭」：一键部署.bat 改为外层包装，
    设置 GANTT_KEEP_OPEN=1 后用 cmd /k 运行 deploy.bat，结束后保留窗口。
    无论部署成功、未完全成功、前置检查失败还是脚本中途出错，窗口都停在
@@ -34,6 +45,8 @@ releases 目录下的历史包，可随时回退。
 未列出的昵称按 defaultRole=manager 处理，请按实际人员配置 roles。
 
 【历史版本摘要】
+3.8.5-service  一键部署.bat 改为 cmd /k 永不自动关闭入口；deploy.bat 结束
+               分支统一 call :halt。
 3.8.4-service  默认配置更新为 authMode=loose 与指定 auth.json；一键部署
                版本检查改为临时文件读取，修复 Win7 下脚本中断。
 3.8.3-service  纯展示图例禁止点击光标、选择模式按钮改名
