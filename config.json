@@ -1,0 +1,11 @@
+{
+  "selectMode": "single",
+  "tourEnabled": true,
+  "timezone": "auto",
+  "authMode": "off",
+  "_说明": "全局只读配置，改完需重启服务（重跑 deploy.bat 或 net stop/start ProjectGanttBoard）才生效。",
+  "_selectMode": "single=单选（状态图例、项目选择、负责人/阶段/优先级筛选均为单选），multi=多选累积。个人可在工具条点「☐ 单选 / ☑ 多选」临时覆盖，设置记在本机浏览器。",
+  "_tourEnabled": "true=首次打开显示 5 步引导；false=全员关闭首次引导（帮助按钮里仍可手动重播）。",
+  "_timezone": "变更日志/历史版本的时间显示口径。auto=按每台电脑本机时区显示（推荐）；8 或 -5 等数字=固定 UTC 偏移小时；Asia/Shanghai=固定 IANA 时区。数据仍按 UTC 存储，改此配置只影响显示，旧记录自动同步生效。",
+  "_authMode": "off=不启用权限（老部署零感知）；loose=按昵称查 auth.json 角色表（防误操作）；strict=预留访问码登录，当前解析同 loose。改后重启服务生效；角色表改完点「管理 → 重新载入权限」即可热加载。"
+}

@@ -1,0 +1,54 @@
+# 项目进度看板 · 版本更新说明（CHANGELOG）
+
+本文件是**版本回退的唯一索引**：每次发布都会在这里写一条更新说明、在 Git 里打一个 tag、并保留一份历史发布包。**从 v3.8.0 起才有可 checkout 的代码快照**；更早的条目是按迭代记录补写的变更摘要，用于查"某功能是哪一版加的"，没有对应的代码快照。
+
+## 版本管理约定（以后每次发布都照此执行）
+
+1. 改完程序 → 更新 `server.js` 里的 `BUILD`、本文件新增一节更新说明、必要时同步 `README.txt`、`更新说明.txt`、`manual.pdf` 与页面帮助。
+2. `git add -A && git commit -m "release: <版本> <一句话>"`，再 `git tag -a v<版本> -m "<版本> <一句话>"`。
+3. 生成 `/workspace/ProjectGanttBoard.zip`（当前版）与 `/workspace/releases/ProjectGanttBoard-v<版本>.zip`（历史留存，不覆盖旧文件）。
+4. 覆盖资料库中同一份交付文件，版本号与页面顶栏的「版本 x」一致。
+5. 回退时：从 `releases/` 取对应版本包，或 `git checkout v<版本>`；把包里的 `index.html`、`server.js`、各 `.bat`、帮助资源等**程序文件**覆盖到部署目录，重跑 `deploy.bat`，客户端 Ctrl+F5。**不要覆盖 `data\`、`port.txt`、已配好的 `auth.json`**（这些是部署机上的数据与个性化配置，不进 Git）。
+
+## v3.8.0（3.8.0-service）· 2026-12-30（当前）
+
+Git tag `v3.8.0`，服务端构建版本 `3.8.0-service`（`-service` 是构建标签，tag 用主版本号）。围绕顶栏精简、开关归位、默认视图修复与成员视角全屏化的 6 点调整。
+
+| 项 | 变更 |
+|---|---|
+| 部署反馈 | `deploy.bat` / `一键部署.bat` 把安装明细关键步骤、检查结果、结果清单、访问地址与最终结论全部直接回放到命令行窗口，无需另开文件；`部署结果.txt` 只作存档，结果与文件由 `:res` 子过程同步输出 |
+| 顶栏精简 | 移除常驻「身份」胶囊与「我是谁？」下拉；当前权限改在「⚙ 偏好」里显示（角色中文名 + 英文名，hover 有诊断说明），负责人绑定也移入「⚙ 偏好」；昵称输入框保留，仍是权限解析依据 |
+| 选择开关 | 「选择模式」从偏好下拉移到甘特区域上方工具条，显示「☐ 单选 / ☑ 多选」，点击即切；离线模式也会正确初始化文案 |
+| 默认视图 | 修复 `auth.json` 的 `defaultView` 未生效：`defaultView` 优先于冲突的 `hiddenViews`（服务端 `authConfig` 与前端 `normalizedHiddenViews` 双重归一）；改昵称换角色、或点「重新载入权限」改了本角色默认视图，都会自动重套一次；未配置 `defaultView` 的角色按甘特视图处理 |
+| 成员视角 | 由右侧 760px 抽屉 + 遮罩改为**一级视图**：`member-mode` 下整块替换甘特内容区并铺满，无遮罩、无变灰；左 260px 成员列表 + 右侧四组任务明细；`data-gantt-only` 控制甘特专属控件自动隐藏，导出 Excel / 变更日志 / 管理 / 视图 Tab 保留；点任务切回甘特并打开编辑 |
+| 文档 | 页面帮助、5 步引导、PDF 手册 v3.8、`README.txt`、`config.json` / `auth.json` 说明、随包 `更新说明.txt` 同步 |
+
+**兼容性**：`config.json` 默认仍是 `authMode: off`，老部署升级零感知；`defaultView` / `hiddenViews` 只是 `auth.json` 的可选字段，不填行为不变。权限能力矩阵、写接口校验、SSE/审计/历史/备份逻辑均未改动。
+
+**验证**：off 模式回归（抓手、回到今天、导出 PNG 无竖线、帮助/PDF、审计 CSV、列宽联动、控制台无异常）、loose 模式（viewer 直连写接口 403、导出与审计可用、按钮按能力隐藏）、默认视图自动打开与角色切换/热加载重套，全部通过。
+
+## 3.7.0-service · 2026-12-30
+
+- **可选权限体系**：`config.json` 的 `authMode` = `off` / `loose` / `strict`；`auth.json` 独立于 `data\`、按 mtime 热加载，`roles` 按昵称精确匹配 4 级角色（viewer / editor / manager / admin），`defaultRole` 兜底，`defaultView` / `hiddenViews` 控制视图。
+- **能力矩阵**：viewer 只读但可导出 Excel/PNG/审计 CSV；editor 加 `task:write`；manager 加 `config:write` / `history:restore` / `project:write`；admin 加 `admin:reset` / `admin:manage`。服务端 `/api/state`、`/api/projects`、`/api/restore` 等写接口逐个校验，拒绝写 `data/deny.jsonl`，审计记录操作角色。
+- **界面分层**：顶栏 / 视图层（甘特视图、成员视角一级 Tab）/ 查看与筛选层 / 数据操作层；低频高危功能收进「管理 ▾」（字典、字段、基线、历史、重置、重新载入权限），「变更日志」放在数据操作行保证 viewer 可见；三个下拉互斥。
+- **修复**：抽屉遮罩挡住一级 Tab、下拉互相遮挡、服务端归一化默认 settings 被误判为配置变更导致 editor 403、README 编码截断等。
+
+## 3.6.1 · 2026-12-30
+
+- 审计/历史时间比实际早 8 小时：原因是 UTC ISO 字符串被前端直接截断显示。统一 `fmtStamp()` 按 `timezone: auto / 数字 / IANA` 格式化，变更日志、CSV 导出、历史版本、版本接口启动时间同口径；每日备份目录日期改用服务器本地日期（原按 UTC 日期偏移）。
+
+## 3.6.0 · 2026-12-30
+
+- **7 点需求一次交付**：默认单选 + 选择模式开关（状态图例、项目、筛选共用一个模式，个人覆盖存 localStorage）；甘特空白区抓手拖动时间轴、Shift+滚轮横移、「回到今天」；`一键部署.bat` 一次完成停用→安装→自启动→防火墙→校验并输出中文结果一览；帮助三件套（图文帮助面板、PDF 手册、首次 5 步引导）；变更日志补齐新增/删除任务的字段级明细、筛选与 CSV 导出；导出 PNG 去掉多余竖线并裁剪页脚；字段自定义 L1+L2 全量（自定义字段增删改、列显隐/改名/顺序/宽度、值进入任务 `ext` 与 Excel/审计）。
+- 修复：列宽持久化按列 key、列名同步；「所有项目」在单选模式改为 radio；分组、成员抽屉、审计 CSV 等联动。
+
+## 3.5.0 · 2026-12-29
+
+- 修复多项目查看维护时插入任务位置错乱：`applyInsertContext` / `refreshModalProjectScoped` 按任务所在项目反推插入上下文，保证聚合视图里插入到正确项目的正确位置。
+
+## 早期迭代（Excel 表 → 局域网协同 Web 版，2026-12-27 ~ 12-29）
+
+- Excel 阶段：`项目进度表.xlsx` 的明细 + 日期甘特同表、唯一图例、条件格式与批注；因旧日期任务无法自动生成甘特，转向前端应用。
+- Web 协同阶段：原生 JS + SVG 甘特、SheetJS、localStorage → Node 12 零依赖 HTTP 服务、JSON 文件持久化、任务级并发合并、SSE 实时推送、审计/历史/每日备份、乐观锁与冲突处理；NSSM Windows 服务化、`port.txt` 端口配置、Win7 兼容与一键部署。
+- P0/P1/P2 功能：插入自动重排 + 任务码、多项目与项目计数、插入关联设计值、Chrome 87 日期清空（× / Delete）、状态列加宽拖动、关键任务 CPM 三态、里程碑菱形说明、跨项目聚合/多选筛选（`_pid|code` 任务码解析）、成员视角与「我的任务」。

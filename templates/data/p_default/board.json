@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T07:21:08.448Z",
+  "updatedBy": "系统初始化",
+  "tasks": [
+    {
+      "id": "s1",
+      "seq": 1,
+      "stage": "需求与设计",
+      "name": "需求调研",
+      "owner": "张伟",
+      "planStart": "2026-12-28",
+      "planEnd": "2026-12-29",
+      "actualStart": "2026-12-28",
+      "actualEnd": "2026-12-29",
+      "note": "按期完成，范围确认无变更",
+      "code": "T-001",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s2",
+      "seq": 2,
+      "stage": "需求与设计",
+      "name": "方案设计",
+      "owner": "李娜",
+      "planStart": "2026-12-30",
+      "planEnd": "2027-01-01",
+      "actualStart": "2026-12-29",
+      "actualEnd": "2026-12-31",
+      "note": "提前 1 天启动并交付评审",
+      "code": "T-002",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s3",
+      "seq": 3,
+      "stage": "开发与联调",
+      "name": "核心模块开发",
+      "owner": "王强",
+      "planStart": "2027-01-04",
+      "planEnd": "2027-01-06",
+      "actualStart": "2027-01-05",
+      "actualEnd": "2027-01-08",
+      "note": "依赖接口调整，延期 2 天",
+      "code": "T-003",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s4",
+      "seq": 4,
+      "stage": "开发与联调",
+      "name": "接口联调",
+      "owner": "赵敏",
+      "planStart": "2027-01-07",
+      "planEnd": "2027-01-12",
+      "actualStart": "2027-01-07",
+      "actualEnd": "2027-01-10",
+      "note": "联调效率高于预期，提前 2 天",
+      "code": "T-004",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s5",
+      "seq": 5,
+      "stage": "开发与联调",
+      "name": "前端页面开发",
+      "owner": "陈杰",
+      "planStart": "2027-01-08",
+      "planEnd": "2027-01-13",
+      "actualStart": "2027-01-09",
+      "actualEnd": "2027-01-13",
+      "note": "开始推迟 1 天，通过压缩工期按期交付",
+      "code": "T-005",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s6",
+      "seq": 6,
+      "stage": "开发与联调",
+      "name": "系统集成测试",
+      "owner": "刘洋",
+      "planStart": "2027-01-13",
+      "planEnd": "2027-01-14",
+      "actualStart": "2027-01-14",
+      "actualEnd": "",
+      "note": "测试进行中，实际开始晚 1 天",
+      "code": "T-006",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s7",
+      "seq": 7,
+      "stage": "验收与上线",
+      "name": "用户验收",
+      "owner": "孙丽",
+      "planStart": "2027-01-18",
+      "planEnd": "2027-01-19",
+      "actualStart": "",
+      "actualEnd": "",
+      "note": "待上游测试完成后启动",
+      "code": "T-007",
+      "rev": 1,
+      "criticalMode": "auto"
+    },
+    {
+      "id": "s8",
+      "seq": 8,
+      "stage": "验收与上线",
+      "name": "正式上线",
+      "owner": "周涛",
+      "planStart": "2027-01-20",
+      "planEnd": "2027-01-20",
+      "actualStart": "",
+      "actualEnd": "",
+      "note": "计划上线窗口，待验收通过",
+      "code": "T-008",
+      "rev": 1,
+      "criticalMode": "auto"
+    }
+  ],
+  "dict": {
+    "stages": [
+      "需求与设计",
+      "开发与联调",
+      "验收与上线"
+    ],
+    "owners": [
+      "张伟",
+      "李娜",
+      "王强",
+      "赵敏",
+      "陈杰",
+      "刘洋",
+      "孙丽",
+      "周涛"
+    ]
+  },
+  "settings": {
+    "workdaysOnly": false,
+    "holidays": [],
+    "workdayOverrides": []
+  }
+}

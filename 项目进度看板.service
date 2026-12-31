@@ -1,0 +1,18 @@
+[Unit]
+Description=项目进度看板 · 局域网多人协同服务
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__APP_DIR__
+Environment=PORT=__PORT__
+ExecStart=__NODE_BIN__ __APP_DIR__/server.js --port __PORT__
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+User=__SERVICE_USER__
+
+[Install]
+WantedBy=multi-user.target

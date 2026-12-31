@@ -1,0 +1,13 @@
+# 运行时数据：部署机上会不断变化，绝不能随代码回退被覆盖（只忽略根目录的 data）
+/data/
+/logs/
+部署结果.txt
+node_path.txt
+*.pid
+*.log
+*.bak
+
+# 发布包与临时产物（历史发布包单独放在 ../releases/）
+*.zip
+.DS_Store
+Thumbs.db
